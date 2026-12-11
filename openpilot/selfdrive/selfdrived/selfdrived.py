@@ -1903,9 +1903,11 @@ class SelfdriveD:
       self.CP.carFingerprint == GM_CAR.CHEVROLET_TRAX and EventName.belowEngageSpeed in lateral_events and
       self.enabled and self.active and CS.cruiseState.enabled and not self.CP.flags & GMFlags.NO_CAMERA and
       is_ordinary_camera_profile(self.CP, longitudinal=True))
+    from openpilot.starpilot.car.tesla.aol import pedal_lateral_only
     return decide_axes(
       standard_lateral=self.active, standard_longitudinal=bool(self.enabled and self.CP.openpilotLongitudinalControl and
         not raw_longitudinal_withdrawal(self.CP, CS, self.sm, native, session=self.aol_session_id, now_ns=now_ns) and
+        not pedal_lateral_only(self.CP, self.sm, CS) and
         not any(event in LONGITUDINAL_ONLY_EVENTS for event in self.events.names) and
         not any(sample.seatbeltUnlatched or sample.doorOpen for sample, _ in getattr(self, 'car_state_samples', ()))),
       intent=intent, native=native, car_state=CS, initialized=self.initialized,
